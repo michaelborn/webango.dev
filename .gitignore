@@ -1,0 +1,11 @@
+.env
+node_modules/
+.nuxt/
+.output/
+dist
+.netlify/
+*.log
+.DS_Store
+infra/.terraform/
+infra/terraform.tfstate*
+infra/*.tfvars

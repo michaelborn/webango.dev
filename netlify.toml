@@ -1,0 +1,7 @@
+[build]
+  command = "npm run generate && cp dist/404/index.html dist/404.html"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NUXT_TELEMETRY_DISABLED = "1"

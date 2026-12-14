@@ -1,0 +1,6 @@
+# Per-client redirect rules — edit here, not in netlify.toml (Nitro's
+# netlify-static preset writes dist/_redirects + dist/netlify.toml, which
+# override redirects configured in the root netlify.toml).
+# Keep the force flag (!) on rewrites that must win.
+# Example:
+# /index.php / 301!

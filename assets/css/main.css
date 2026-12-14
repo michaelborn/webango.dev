@@ -1,0 +1,65 @@
+/*
+ * Placeholder styles — replace with the client's design system.
+ * Referenced by nuxt.config.ts (css: ['~/assets/css/main.css']).
+ */
+
+:root {
+  --site-max-width: 60rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: #222;
+}
+
+#content {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.site-logo {
+  font-weight: bold;
+  text-decoration: none;
+  color: #222;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: #222;
+}
+
+.site-nav a.active {
+  font-weight: bold;
+}
+
+.site-footer {
+  border-top: 1px solid #eee;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+.centerWidth {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+}
