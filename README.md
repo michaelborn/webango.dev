@@ -12,7 +12,9 @@ Per-client work = content, design assets, and 3 variable values
 ## Quick start (per client)
 
 1. GitHub → **Use this template** → name the repo for the client.
-2. Clone, `npm install`, `npm run dev` — the placeholder site renders.
+2. Clone, `corepack pnpm install`, `corepack pnpm dev` — the placeholder
+   site renders. (pnpm via corepack — `packageManager` is pinned in
+   `package.json`. Never plain npm: the repo ships `pnpm-lock.yaml`.)
 3. Follow [`CLIENT_SETUP.md`](CLIENT_SETUP.md): per-client edits, tokens,
    then greenfield **or** live-takeover Terraform flow.
 

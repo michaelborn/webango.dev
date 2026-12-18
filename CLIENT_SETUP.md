@@ -14,12 +14,12 @@ is risk. Pick a scenario:
 
 ## 0. Per-client code edits (both scenarios)
 
-Do these before the first deploy. `npm install && npm run dev` must render
-the site with no dead references after each edit.
+Do these before the first deploy. `corepack pnpm install && corepack pnpm dev`
+must render the site with no dead references after each edit.
 
 | What | Where |
 |---|---|
-| Package name | `package.json` `name` (then `npm install` to rewrite the lock) |
+| Package name | `package.json` `name` (then `corepack pnpm install` to rewrite the lock) |
 | Logo / nav / footer | `components/SiteChrome.vue` — TODO markers inline |
 | GA4 | `components/SiteChrome.vue` — paste the client's gtag snippet into `gaScript`. Never carry old Universal Analytics forward. |
 | JSON-LD | `components/SiteChrome.vue` — fill `schema` (LocalBusiness subtype, name, address, phone, logo, url) |

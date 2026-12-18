@@ -1,14 +1,16 @@
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-28',
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
+  vite: {
+    plugins: [tailwindcss()]
+  },
   nitro: {
     preset: 'netlify-static',
     prerender: {
       crawlLinks: true,
-      // '/404' must be listed explicitly — nothing links to it, so the
-      // crawler never finds it, and netlify.toml's build command copies
-      // dist/404/index.html to dist/404.html.
       routes: ['/', '/404']
     }
   },
@@ -18,6 +20,9 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
       ]
     }
   }

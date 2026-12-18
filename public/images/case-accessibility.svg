@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#EBFBEE"/>
+  <circle cx="270" cy="300" r="152" fill="#FFFFFF" stroke="#2F9E44" stroke-width="14"/>
+  <circle cx="270" cy="232" r="28" fill="#E86A00"/>
+  <rect x="246" y="272" width="48" height="150" rx="24" fill="#E86A00"/>
+  <rect x="204" y="300" width="36" height="122" rx="18" fill="#E86A00" transform="rotate(24 222 361)"/>
+  <rect x="300" y="300" width="36" height="122" rx="18" fill="#E86A00" transform="rotate(-24 318 361)"/>
+  <rect x="252" y="414" width="20" height="80" rx="10" fill="#E86A00" transform="rotate(14 262 454)"/>
+  <rect x="268" y="414" width="20" height="80" rx="10" fill="#E86A00" transform="rotate(-14 278 454)"/>
+  <rect x="490" y="206" width="180" height="22" rx="11" fill="#E86A00"/>
+  <rect x="490" y="248" width="140" height="22" rx="11" fill="#2F9E44"/>
+  <rect x="490" y="290" width="172" height="22" rx="11" fill="#18181B"/>
+  <rect x="490" y="332" width="118" height="22" rx="11" fill="#A1A1AA"/>
+  <rect x="490" y="374" width="160" height="22" rx="11" fill="#D4D4D8"/>
+  <text x="490" y="478" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#237032">Aa</text>
+</svg>

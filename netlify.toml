@@ -1,5 +1,5 @@
 [build]
-  command = "npm run generate && cp dist/404/index.html dist/404.html"
+  command = "pnpm install --frozen-lockfile && pnpm generate && cp dist/404/index.html dist/404.html"
   publish = "dist"
 
 [build.environment]

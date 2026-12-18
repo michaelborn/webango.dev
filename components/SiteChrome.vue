@@ -1,43 +1,92 @@
 <script setup lang="ts">
-// TODO(client): GA4 — paste the client's gtag snippet here once the
-// measurement ID exists. Do not carry old Universal Analytics forward.
-const gaScript = ``
+const route = useRoute()
+const year = new Date().getFullYear()
 
-// TODO(client): fill in the client's business details for JSON-LD
-// (LocalBusiness / HomeAndConstructionBusiness / Organization as appropriate).
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/services', label: 'Services' },
+  { to: '/contact', label: 'Contact' }
+]
+
 const schema = {
-  '@type': 'HomeAndConstructionBusiness',
-  name: 'CLIENT NAME',
-  url: 'https://www.CLIENT-DOMAIN.com'
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Webango',
+  url: 'https://webango.dev'
 }
 
 useHead({
   script: [
-    { innerHTML: gaScript, tagPosition: 'bodyClose' },
     { type: 'application/ld+json', innerHTML: JSON.stringify(schema), tagPosition: 'bodyClose' }
   ]
 })
 </script>
 
 <template>
-  <div id="container">
-    <header class="site-header">
-      <!-- TODO(client): logo slot — swap the wordmark for the client's logo. -->
-      <NuxtLink to="/" class="site-logo">CLIENT NAME</NuxtLink>
-      <nav class="site-nav">
-        <ul>
-          <!-- exact-active-class on "/" so Home only highlights on an exact match -->
-          <li><NuxtLink to="/" exact-active-class="active">Home</NuxtLink></li>
-          <!-- TODO(client): one li per page as you create them, e.g.
-          <li><NuxtLink to="/about" active-class="active">About</NuxtLink></li> -->
-        </ul>
-      </nav>
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-white border-b border-zinc-200">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <NuxtLink to="/" class="shrink-0" aria-label="Webango — home">
+          <BrandLogo />
+        </NuxtLink>
+        <nav aria-label="Main navigation">
+          <ul class="flex gap-6 sm:gap-8 font-display font-semibold text-sm uppercase tracking-widest">
+            <li v-for="link in links" :key="link.to">
+              <NuxtLink
+                :to="link.to"
+                :aria-current="route.path === link.to ? 'page' : undefined"
+                :class="route.path === link.to ? 'text-brand-dark' : 'text-zinc-600 hover:text-brand-dark'"
+              >
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
-    <main>
+
+    <main class="flex-1">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="centerWidth">&copy; CLIENT NAME</div>
+
+    <footer class="bg-brand-tint border-t border-zinc-200">
+      <div class="max-w-6xl mx-auto px-6 py-24 grid gap-14 lg:grid-cols-3">
+        <div>
+          <BrandLogo />
+          <p class="mt-5 text-zinc-600 max-w-xs">
+            Websites, accessibility, and custom tools for local businesses —
+            built to bring customers through your door.
+          </p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <h3 class="font-display font-bold uppercase tracking-widest text-sm text-zinc-900">Menu</h3>
+          <ul class="mt-5 flex flex-col gap-3">
+            <li v-for="link in links" :key="link.to">
+              <NuxtLink :to="link.to" class="text-zinc-600 hover:text-brand-dark">
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+        <div>
+          <h3 class="font-display font-bold uppercase tracking-widest text-sm text-zinc-900">Get in touch</h3>
+          <p class="mt-5">
+            <NuxtLink
+              to="/contact"
+              class="inline-block bg-brand text-white font-display font-bold text-xl px-6 py-3 rounded-xl hover:bg-brand-dark transition-colors"
+            >
+              Contact form
+            </NuxtLink>
+          </p>
+          <p class="mt-4 text-zinc-600">
+            Or find me on
+            <a href="https://www.linkedin.com/in/michaeltheborn/" class="text-brand-dark font-semibold hover:underline">LinkedIn</a>.
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-zinc-200 py-6 text-center text-sm text-zinc-500">
+        &copy; {{ year }} Webango. All rights reserved.
+      </div>
     </footer>
   </div>
 </template>
