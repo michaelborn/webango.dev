@@ -88,7 +88,8 @@ etc.) with its case studies — no rewrites, just a shared template.
 ### Body content
 
 - Sections `py-16`–`py-24`, `max-w-6xl` centered container.
-- Body font: Helvetica stack, 1.5 line height. Headings: Source Sans Pro.
+- Body font: Helvetica stack, 18px (1.125rem) base, 1.5 line height.
+  Headings: Source Sans Pro.
 
 ### Case studies (CaseStudy component)
 
