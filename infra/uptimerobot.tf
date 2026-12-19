@@ -1,5 +1,5 @@
-# 5-minute HTTP monitor for the production apex. follow_redirections
-# covers the apex -> www 301 hop, so the whole redirect chain is checked.
+# 5-minute HTTP monitor for the production apex — the primary domain,
+# served directly (www 301s to it, no redirect hop to follow).
 resource "uptimerobot_monitor" "www" {
   name     = var.domain
   type     = "HTTP"
@@ -10,25 +10,19 @@ resource "uptimerobot_monitor" "www" {
   check_ssl_errors    = true
   follow_redirections = true
 
-  region_data = {
-    regions = ["eu"]
-  }
+  # Region pinning is a paid feature (free plan: API 403, code 009-030
+  # "Choosing where your monitor runs from is not available on your
+  # current plan") — null (unset) unless explicitly configured, in
+  # which case UptimeRobot picks the region.
+  region_data = length(var.uptimerobot_monitor_regions) > 0 ? { regions = var.uptimerobot_monitor_regions } : null
 
-  # Webango account notification contacts. Using a different UptimeRobot
-  # account? Replace these with your alert contact ids (dashboard, My
-  # Settings, Alert Contacts).
-  assigned_alert_contacts = [
-    {
-      alert_contact_id = "2616059"
-      threshold        = 0
-      recurrence       = 0
-    },
-    {
-      alert_contact_id = "5193039"
-      threshold        = 0
-      recurrence       = 0
-    },
-  ]
+  # v2 alert-contact assignment. Free-plan accounts have no v2 contacts
+  # (dashboard alert-contact management is paid-only, and the API
+  # refuses to create email contacts: "email alert contacts cannot be
+  # created via this API"), so this defaults to [] — the monitor then
+  # reports via dashboard + shared status page only, no push alerts.
+  # Accounts with contacts: pass IDs via uptimerobot_alert_contacts.
+  assigned_alert_contacts = var.uptimerobot_alert_contacts
 }
 
 # AFTER the first apply creates the monitor: put it on the shared Webango

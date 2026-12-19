@@ -164,3 +164,7 @@ route later if wanted.
 - [x] pnpm pinned: `pnpm@12.30.1` in `packageManager`
 - [ ] Verify Netlify form detection on the first real deploy (check the
       Forms tab in the Netlify UI after deploy)
+- [ ] Private repo: `terraform apply` mints the deploy key → add
+      `netlify_deploy_key_public_key` to GitHub Deploy Keys (read-only) →
+      PATCH the site with `netlify_deploy_key_id` per CLIENT_SETUP.md →
+      confirm a deploy clones via the key, then drop the OAuth repo link

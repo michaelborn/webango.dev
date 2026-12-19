@@ -28,7 +28,7 @@ must render the site with no dead references after each edit.
 | Redirects | `public/_redirects` — per-client rules, keep the `!` force flag |
 | robots.txt / sitemap.xml / verification files | regenerate per client into `public/` |
 | Contact form | Netlify Forms pattern below — forms vary per client, so nothing is pre-shipped |
-| Uptime monitor | `infra/uptimerobot.tf` (managed, 5-min HTTP check of the apex URL) — needs `TF_VAR_uptimerobot_api_key` in `infra/.env`. After the first apply creates it, add the monitor id to the shared Webango status page — see the Lessons section |
+| Uptime monitor | `infra/uptimerobot.tf` (managed, 5-min HTTP check of the apex URL) — needs `TF_VAR_uptimerobot_api_key` in `infra/.env`. Free-plan UptimeRobot accounts have no alert contacts — leave `uptimerobot_alert_contacts` unset (dashboard + status page only; see Lessons). Accounts with contacts pass IDs via client.tfvars. After the first apply creates it, add the monitor id to the shared Webango status page — see the Lessons section |
 
 Terraform values — **required, no defaults** (`terraform plan` fails fast
 without them): `domain`, `site_slug`, `netlify_team_slug`. Put them in
@@ -81,6 +81,48 @@ curl -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 
 ---
 
+## Private repo? Deploy key (both scenarios)
+
+Client repos are often private, and the default "Import from GitHub"
+flow clones them via the owner's personal Git OAuth grant. A Netlify
+**deploy key** replaces that: repo-scoped, read-only, revocable, no
+GitHub identity involved. Terraform mints the key
+(`netlify_deploy_key`); attachment is a one-time manual step — the
+netlify provider cannot manage repo linkage (verified against the
+0.4.x schema: no repo/deploy_key fields on
+`netlify_site_build_settings`).
+
+1. `terraform apply` mints the key. Safe to target early — it has no
+   dependencies: `terraform apply -target=netlify_deploy_key.site`.
+2. GitHub: repo → **Settings → Deploy keys → Add deploy key** — paste
+   `terraform output -raw netlify_deploy_key_public_key` — leave
+   **Allow write access** OFF.
+3. Attach as the site's clone credential (replaces the OAuth linkage):
+
+   ```bash
+   SITE_ID=$(terraform output -raw netlify_site_id)
+   curl -X PATCH -H "Authorization: Bearer $NETLIFY_API_TOKEN" \
+     -H "Content-Type: application/json" \
+     "https://api.netlify.com/api/v1/sites/$SITE_ID" \
+     -d '{
+       "repo_url": "git@github.com:OWNER/REPO.git",
+       "repo_branch": "main",
+       "cmd": "pnpm install --frozen-lockfile && pnpm generate && cp dist/404/index.html dist/404.html",
+       "dir": "dist",
+       "deploy_key_id": "'"$(terraform output -raw netlify_deploy_key_id)"'"
+     }'
+   ```
+
+4. Trigger a deploy and confirm cloning works via the key. Only then
+   consider removing the repo from your Netlify GitHub App / OAuth
+   grants.
+
+Recovery: a recreated key (state loss, deliberate destroy) must be
+re-added on GitHub **and** re-attached on the site — builds fail with
+repo permission errors until both are done.
+
+---
+
 ## Scenario A — greenfield domain
 
 No live traffic or mail to protect → no staging, no imports, one apply.
@@ -98,8 +140,9 @@ No live traffic or mail to protect → no staging, no imports, one apply.
 5. Netlify UI: Domain management should go green and provision Let's
    Encrypt for both hostnames (a few minutes; nudge with **"Verify DNS
    configuration"** if slow).
-6. Verify: `https://DOMAIN` → 301 → `https://www.DOMAIN`, valid certs both,
-   then the forms steps below.
+6. Verify: `https://DOMAIN` serves 200 directly, and
+    `https://www.DOMAIN` → 301 → `https://DOMAIN`. Valid certs on both,
+    then the forms steps below.
 
 ---
 
@@ -210,8 +253,10 @@ covers no-JS). Then:
 3. Test from the production domain:
 
    ```bash
+   # Apex is the primary domain — POST directly to it. (curl will not
+   # follow the www -> apex 301 as a POST.)
    curl -X POST -d "form-name=contact&name=Forms+Test&email=test@example.com&message=Cutover+test" \
-     https://www.$DOMAIN/
+      https://$DOMAIN/
    ```
 
 4. **Confirm the notification recipient with the client**, then:
@@ -275,3 +320,12 @@ accounts get unlimited. Meter counts verified submissions only.
   the created monitor id into `monitor_ids` there and apply. Do NOT add
   an `uptimerobot_psp` resource to client repos — every instantiation
   would fight over the same page.
+- **UptimeRobot free plans gate two monitor features — test the first
+  apply against the real account early** — free-tier accounts cannot
+  pin monitor regions (`region_data`: API 403, code 009-030 "Choosing
+  where your monitor runs from is not available on your current plan")
+  and have no alert contacts (dashboard contact management is paid, and
+  the v2 API refuses to create email contacts). The template therefore
+  defaults `uptimerobot_monitor_regions` and `uptimerobot_alert_contacts`
+  to empty and passes paid-only extras via variables. Free-plan sites
+  get a dashboard + status-page monitor with no push alerts.

@@ -6,10 +6,17 @@ data "netlify_site" "site" {
   name = var.site_slug
 }
 
+# Private-repo clone credential: repo-scoped, read-only, revocable —
+# no Git OAuth grant to the owner's GitHub identity. Apply mints the key;
+# add the output (see outputs.tf) to the repo's GitHub Deploy Keys, then
+# attach it as the site's repo credential in place of the OAuth linkage.
+# Recreating the key requires re-attaching on the site.
+resource "netlify_deploy_key" "site" {}
+
 resource "netlify_site_domain_settings" "site" {
   site_id        = data.netlify_site.site.id
-  custom_domain  = local.www
-  domain_aliases = [var.domain]
+  custom_domain  = var.domain
+  domain_aliases = [local.www]
 
   lifecycle {
     prevent_destroy = true
@@ -18,7 +25,7 @@ resource "netlify_site_domain_settings" "site" {
 
 resource "netlify_site_build_settings" "site" {
   site_id           = data.netlify_site.site.id
-  build_command     = "npm run generate && cp dist/404/index.html dist/404.html"
+  build_command     = "pnpm install --frozen-lockfile && pnpm generate && cp dist/404/index.html dist/404.html"
   publish_directory = "dist"
   production_branch = "main"
 }

@@ -9,6 +9,22 @@ variable "uptimerobot_api_key" {
   sensitive   = true
 }
 
+variable "uptimerobot_alert_contacts" {
+  description = "Alert contacts assigned to the uptime monitor. Free-plan accounts have none (leave empty) — the monitor reports via dashboard and the shared status page. Accounts with dashboard-created contacts: e.g. [{ alert_contact_id = \"12345678\", threshold = 0, recurrence = 0 }]"
+  type = list(object({
+    alert_contact_id = string
+    threshold         = optional(number, 0)
+    recurrence        = optional(number, 0)
+  }))
+  default = []
+}
+
+variable "uptimerobot_monitor_regions" {
+  description = "Monitor execution regions — PAID PLANS ONLY (free plan gets API 403, code 009-030). Leave empty on free plans and UptimeRobot picks. Paid example: [\"eu\"]"
+  type        = list(string)
+  default     = []
+}
+
 variable "site_slug" {
   description = "Netlify site slug (app.netlify.com/sites/<slug>)"
   type        = string

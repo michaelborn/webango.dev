@@ -25,7 +25,7 @@ Per-client work = content, design assets, and 3 variable values
 | Nuxt 3 SSG | `netlify-static` Nitro preset, crawl-linked prerender, `/404` prerendered |
 | `netlify.toml` | `nuxt generate` + the `dist/404.html` copy trick, `publish = "dist"`, Node 24 |
 | `public/_redirects` | per-client redirect rules (survives Nitro's publish-dir override) |
-| `infra/` | Terraform: Netlify site domains + build settings, Cloudflare apex/www CNAMEs, `mail` records, `extra_dns_records`, UptimeRobot monitor |
+| `infra/` | Terraform: Netlify site domains + build settings + private-repo deploy key, Cloudflare apex/www CNAMEs, `mail` records, `extra_dns_records`, UptimeRobot monitor |
 | `.github/workflows` | CI: `terraform validate` with a readonly lockfile, SHA-pinned actions |
 
 ## Infra
