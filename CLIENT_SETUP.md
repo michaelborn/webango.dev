@@ -28,7 +28,7 @@ must render the site with no dead references after each edit.
 | Redirects | `public/_redirects` — per-client rules, keep the `!` force flag |
 | robots.txt / sitemap.xml / verification files | regenerate per client into `public/` |
 | Contact form | Netlify Forms pattern below — forms vary per client, so nothing is pre-shipped |
-| Uptime monitor | `infra/uptimerobot.tf` (managed, 5-min HTTP check of the apex URL) — needs `TF_VAR_uptimerobot_api_key` in `infra/.env`. Free-plan UptimeRobot accounts have no alert contacts — leave `uptimerobot_alert_contacts` unset (dashboard + status page only; see Lessons). Accounts with contacts pass IDs via client.tfvars. After the first apply creates it, add the monitor id to the shared Webango status page — see the Lessons section |
+| Uptime monitor | `infra/uptimerobot.tf` (managed, 5-min HTTP check of the apex URL) — needs `TF_VAR_uptimerobot_api_key` in `infra/.env`. After the first apply creates it, add the monitor id to the shared Webango status page — see the Lessons section |
 
 Terraform values — **required, no defaults** (`terraform plan` fails fast
 without them): `domain`, `site_slug`, `netlify_team_slug`. Put them in
@@ -320,12 +320,3 @@ accounts get unlimited. Meter counts verified submissions only.
   the created monitor id into `monitor_ids` there and apply. Do NOT add
   an `uptimerobot_psp` resource to client repos — every instantiation
   would fight over the same page.
-- **UptimeRobot free plans gate two monitor features — test the first
-  apply against the real account early** — free-tier accounts cannot
-  pin monitor regions (`region_data`: API 403, code 009-030 "Choosing
-  where your monitor runs from is not available on your current plan")
-  and have no alert contacts (dashboard contact management is paid, and
-  the v2 API refuses to create email contacts). The template therefore
-  defaults `uptimerobot_monitor_regions` and `uptimerobot_alert_contacts`
-  to empty and passes paid-only extras via variables. Free-plan sites
-  get a dashboard + status-page monitor with no push alerts.
